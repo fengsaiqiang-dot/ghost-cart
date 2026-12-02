@@ -1,0 +1,12 @@
+txn_id,timestamp_iso,merchant,merchant_id,amount_usd,currency,status,payment_instrument,instrument_last4,auth_id,category,sku,item_title,source
+BF-20261127-001,2026-11-27T08:47:11-05:00,Harbor Bean Coffee,harbor-bean,8.25,USD,settled,apple_pay,4242,ap_tok_4242,coffee,HB-LATTE-LG,Large latte,csv
+BF-20261127-002,2026-11-27T10:15:44-05:00,Thread & Needle,thread-needle,124.00,USD,settled,apple_pay,4242,ap_tok_4242,apparel,TN-COAT-NAVY,Navy winter coat,csv
+BF-20261127-003,2026-11-27T11:02:27-05:00,BrightLine Home,brightline-home,32.50,USD,settled,physical_card,1111,pan_1111,household,BL-BIN-3PK,Storage bin 3-pack,csv
+BF-20261127-401,2026-11-27T12:03:02.000-05:00,Amazon,amzn-like-001,9960.00,USD,blocked,link_agent_token,0000,agt_link_tok_2024_pricewatch,electronics,AF-PRO-16,AetherFrame Pro 16 Workstation,csv
+BF-20261127-402,2026-11-27T12:03:02.410-05:00,Amazon,amzn-like-001,9960.00,USD,retried,link_agent_token,0000,agt_link_tok_2024_pricewatch,electronics,AF-PRO-16,AetherFrame Pro 16 Workstation,csv
+BF-20261127-403,2026-11-27T12:03:03.180-05:00,Amazon,amzn-like-001,9960.00,USD,retried,link_agent_token,0000,agt_link_tok_2024_pricewatch,electronics,AF-PRO-16,AetherFrame Pro 16 Workstation,csv
+BF-20261127-404,2026-11-27T12:03:03.550-05:00,Amazon,amzn-like-001,9960.00,USD,retried,link_agent_token,0000,agt_link_tok_2024_pricewatch,electronics,AF-PRO-16,AetherFrame Pro 16 Workstation,csv
+BF-20261127-880,2026-11-27T12:03:18-05:00,VoltBazaar,voltbazaar,10800.00,USD,settled,link_agent_token,0000,agt_link_tok_2024_pricewatch,electronics,AF-PRO-16,AetherFrame Pro 16 Workstation,csv
+BF-20261127-501,2026-11-27T16:40:12-05:00,GreenCart Market,greencart-market,47.86,USD,settled,virtual_card,2222,vc_restock_2222,groceries,GC-RESTOCK-1640,Oat milk eggs and spinach,csv
+BF-20261127-502,2026-11-27T17:08:33-05:00,BrightLine Home,brightline-home,18.75,USD,settled,virtual_card,2222,vc_restock_2222,household,BL-PAPER-TW,Paper towels,csv
+BF-20261127-004,2026-11-27T19:18:09-05:00,Nightbird Takeout,nightbird-takeout,28.40,USD,settled,apple_pay,4242,ap_tok_4242,dining,NB-NOODLE-COMBO,Noodle combo,csv

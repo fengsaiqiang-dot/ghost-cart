@@ -1,0 +1,40 @@
+{
+  "subject_label": "Demo subject (synthetic)",
+  "timezone": "America/New_York",
+  "disclaimer": "Synthetic historical baseline for this demo pack. Not a live bank profile. Not a real person.",
+  "usual_instruments": [
+    {
+      "payment_instrument": "apple_pay",
+      "instrument_last4": "4242",
+      "auth_id": "ap_tok_4242"
+    },
+    {
+      "payment_instrument": "physical_card",
+      "instrument_last4": "1111",
+      "auth_id": "pan_1111"
+    },
+    {
+      "payment_instrument": "virtual_card",
+      "instrument_last4": "2222",
+      "auth_id": "vc_restock_2222",
+      "notes": "Authorized household restock card, used for grocery and household top-ups."
+    }
+  ],
+  "usual_categories": [
+    "groceries",
+    "household",
+    "pharmacy",
+    "apparel",
+    "coffee",
+    "dining"
+  ],
+  "typical_single_charge_ceiling_usd": 500,
+  "typical_checkout_dwell_ms": {
+    "min": 30000,
+    "max": 180000
+  },
+  "typical_hours_local": {
+    "start": "08:00",
+    "end": "22:30"
+  }
+}

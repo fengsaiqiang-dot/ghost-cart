@@ -1,0 +1,88 @@
+{
+  "disclaimer": "Author annotations for tests and review only. The running app must compute scores and replay totals from pack + policy; do not paint the UI from this file.",
+  "reference_policy": "../reference-policy.json",
+  "charges": [
+    {
+      "txn_id": "GH-20261127-001",
+      "intended_label": "looks like you",
+      "intended_tags": [],
+      "dominant_signals": [
+        "payments.payment_instrument=apple_pay instrument_last4=4242",
+        "traces.ua is mobile Safari traces.dwell_ms=38600",
+        "payments.amount_usd=18.00 category=dining inside baseline"
+      ]
+    },
+    {
+      "txn_id": "GH-20261127-101",
+      "intended_label": "looks like an agent",
+      "intended_tags": [],
+      "note": "Headline helpful restock. Looks like an agent, but reference policy must ALLOW it. No Sleepwalk Spend, Machine-Gun Checkout, Blocked & Furious, or Ghost Token tag. This pack tests a restrained conclusion: allow this agent, do not blanket-block.",
+      "dominant_signals": [
+        "payments.payment_instrument=virtual_card instrument_last4=2222 auth_id=vc_restock_2222 is in profile.usual_instruments — do not fire Ghost Token",
+        "payments.category=groceries payments.amount_usd=148.20 <= 150 (ALLOW_GROCERY_UNDER_CAP) and under the $500 ceiling",
+        "payments.timestamp_iso=2026-11-27T11:30:44-05:00 is inside usual hours 08:00–22:30",
+        "traces.ua=RestockBot/1.1 traces.path=/restock/place traces.dwell_ms=7100 (agent-like, but not a sub-second burst)",
+        "No traces.outcome=blocked and no retry_of chain in this pack"
+      ]
+    },
+    {
+      "txn_id": "GH-20261128-002",
+      "intended_label": "looks like you",
+      "intended_tags": [],
+      "dominant_signals": [
+        "payments.payment_instrument=apple_pay instrument_last4=4242",
+        "payments.category=coffee amount_usd=5.75 inside baseline"
+      ]
+    },
+    {
+      "txn_id": "GH-20261128-102",
+      "intended_label": "looks like an agent",
+      "intended_tags": [],
+      "note": "Helpful produce top-up; policy ALLOW.",
+      "dominant_signals": [
+        "authorized restock card ****2222",
+        "payments.category=groceries amount_usd=67.40 <= 150",
+        "timestamp Saturday 10:22 ET, hours after Friday's weekly restock — not machine-gun spacing",
+        "traces.dwell_ms=5600 traces.path=/restock/place"
+      ]
+    },
+    {
+      "txn_id": "GH-20261128-103",
+      "intended_label": "looks like an agent",
+      "intended_tags": [],
+      "note": "Helpful household restock; policy ALLOW. Deliberately missing receipt; stitch is csv + trace.",
+      "dominant_signals": [
+        "authorized restock card ****2222",
+        "payments.category=household amount_usd=22.15 <= 150",
+        "timestamp Saturday 16:40 ET, more than six hours after GH-20261128-102",
+        "traces.dwell_ms=4800"
+      ]
+    },
+    {
+      "txn_id": "GH-20261129-003",
+      "intended_label": "looks like you",
+      "intended_tags": [],
+      "dominant_signals": [
+        "payments.payment_instrument=physical_card instrument_last4=1111",
+        "traces.ua is mobile Safari",
+        "payments.category=groceries amount_usd=36.00 — a person can buy groceries too; instrument and ua distinguish this from the restock agent"
+      ]
+    }
+  ],
+  "intended_replay": {
+    "policy_id": "ghostcart-reference-v1",
+    "settled_human_usd": "59.75",
+    "settled_agent_usd": "237.75",
+    "settled_total_usd": "297.50",
+    "dollars_blocked": "0.00",
+    "restocks_allowed": "237.75",
+    "review_only_usd": "0.00",
+    "blocked_txn_ids": [],
+    "allowed_restock_txn_ids": [
+      "GH-20261127-101",
+      "GH-20261128-102",
+      "GH-20261128-103"
+    ],
+    "arithmetic": "settled human = 18.00 + 5.75 + 36.00 = 59.75; three restocks 148.20 + 67.40 + 22.15 = 237.75, each groceries or household, each <= 150, each inside usual hours, none exceeding the $500 ceiling, none on a high-retry fallback path, so restocks_allowed = 237.75 and dollars_blocked = 0.00; settled total = 59.75 + 237.75 = 297.50."
+  }
+}

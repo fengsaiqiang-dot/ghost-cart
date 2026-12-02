@@ -1,0 +1,15 @@
+{
+  "id": "03-grocery-helper",
+  "dossier_number": 3,
+  "title": "克制的买菜助手",
+  "title_en": "The restrained grocery helper",
+  "timezone": "America/New_York",
+  "currency": "USD",
+  "shopping_weekend": {
+    "thanksgiving": "2026-11-26",
+    "black_friday": "2026-11-27",
+    "headline_charge_local": "2026-11-27T11:30:44-05:00"
+  },
+  "disclaimer": "All data in this pack is synthetic, created for the GhostCart demo. It does not describe a real person, a real payment account, or a live card. Last4 values are obviously fake (4242 / 1111 / 2222 / 0000).",
+  "reference_policy": "../reference-policy.json"
+}

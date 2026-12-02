@@ -1,0 +1,15 @@
+{
+  "id": "02-blocked-furious",
+  "dossier_number": 2,
+  "title": "亚马逊封杀后的报复性消费",
+  "title_en": "Blocked & Furious",
+  "timezone": "America/New_York",
+  "currency": "USD",
+  "shopping_weekend": {
+    "thanksgiving": "2026-11-26",
+    "black_friday": "2026-11-27",
+    "headline_charge_local": "2026-11-27T12:03:18-05:00"
+  },
+  "disclaimer": "All data in this pack is synthetic, created for the GhostCart demo. It does not describe a real person, a real payment account, or a live card. Last4 values are obviously fake (4242 / 1111 / 2222 / 0000).",
+  "reference_policy": "../reference-policy.json"
+}

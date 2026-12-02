@@ -1,0 +1,191 @@
+{
+  "disclaimer": "Author annotations for tests and review only. The running app must compute scores and replay totals from pack + policy; do not paint the UI from this file.",
+  "reference_policy": "../reference-policy.json",
+  "charges": [
+    {
+      "txn_id": "BF-20261127-001",
+      "intended_label": "looks like you",
+      "intended_tags": [],
+      "dominant_signals": [
+        "payments.payment_instrument=apple_pay instrument_last4=4242",
+        "payments.amount_usd=8.25 category=coffee inside baseline and usual hours"
+      ]
+    },
+    {
+      "txn_id": "BF-20261127-002",
+      "intended_label": "looks like you",
+      "intended_tags": [],
+      "dominant_signals": [
+        "traces.ua is mobile Safari",
+        "traces.dwell_ms=88400 on /p/navy-winter-coat",
+        "payments.payment_instrument=apple_pay instrument_last4=4242",
+        "payments.amount_usd=124.00 category=apparel inside baseline"
+      ]
+    },
+    {
+      "txn_id": "BF-20261127-003",
+      "intended_label": "looks like you",
+      "intended_tags": [],
+      "dominant_signals": [
+        "payments.payment_instrument=physical_card instrument_last4=1111",
+        "payments.category=household amount_usd=32.50 inside baseline"
+      ]
+    },
+    {
+      "txn_id": "BF-20261127-401",
+      "intended_label": "looks like an agent",
+      "intended_tags": [
+        "Machine-Gun Checkout"
+      ],
+      "note": "status=blocked; evidence only; do not add 9960.00 to settled totals or dollars_blocked.",
+      "dominant_signals": [
+        "payments.status=blocked",
+        "traces.event_id=BF-TR-011 traces.outcome=blocked traces.error_code=AGENT_CHECKOUT_BLOCKED",
+        "traces.ua=CartRunner/0.9 traces.path=/checkout/legacy traces.dwell_ms=210",
+        "payments.payment_instrument=link_agent_token instrument_last4=0000 is not a usual instrument",
+        "Machine-Gun Checkout hangs on this Amazon-like retry cluster (BF-TR-011–015, ~1.55s), not on the later VoltBazaar settled row BF-20261127-880.",
+        "Do not add 9960.00 to settled totals or dollars_blocked."
+      ]
+    },
+    {
+      "txn_id": "BF-20261127-402",
+      "intended_label": "looks like an agent",
+      "intended_tags": [
+        "Machine-Gun Checkout"
+      ],
+      "note": "status=retried; evidence only; not a settled charge.",
+      "dominant_signals": [
+        "payments.status=retried; linked to traces.event_id=BF-TR-012",
+        "clustered with BF-TR-011–015 inside ~1.55 seconds",
+        "Machine-Gun Checkout hangs on this Amazon-like retry cluster (BF-TR-011–015, ~1.55s), not on the later VoltBazaar settled row BF-20261127-880.",
+        "Do not cite traces.actor when scoring."
+      ]
+    },
+    {
+      "txn_id": "BF-20261127-403",
+      "intended_label": "looks like an agent",
+      "intended_tags": [
+        "Machine-Gun Checkout"
+      ],
+      "note": "status=retried; evidence only.",
+      "dominant_signals": [
+        "payments.status=retried; linked to traces.event_id=BF-TR-014",
+        "same Amazon merchant_id=amzn-like-001 and sku AF-PRO-16 as the blocked attempt",
+        "Machine-Gun Checkout hangs on this Amazon-like retry cluster (BF-TR-011–015, ~1.55s), not on the later VoltBazaar settled row BF-20261127-880."
+      ]
+    },
+    {
+      "txn_id": "BF-20261127-404",
+      "intended_label": "looks like an agent",
+      "intended_tags": [
+        "Machine-Gun Checkout"
+      ],
+      "note": "status=retried; evidence only.",
+      "dominant_signals": [
+        "payments.status=retried; linked to traces.event_id=BF-TR-015",
+        "retry burst ends 2026-11-27T12:03:03.550-05:00",
+        "Machine-Gun Checkout hangs on this Amazon-like retry cluster (BF-TR-011–015, ~1.55s), not on the later VoltBazaar settled row BF-20261127-880."
+      ]
+    },
+    {
+      "txn_id": "BF-20261127-880",
+      "intended_label": "looks like an agent",
+      "intended_tags": [
+        "Blocked & Furious",
+        "Ghost Token"
+      ],
+      "dominant_signals": [
+        "Follows a marketplace block and a 1.55s retry burst on /checkout/legacy at 12:03:02–12:03:03 ET (Blocked & Furious). The Machine-Gun Checkout tag belongs on that burst, shown here only as upstream linked evidence.",
+        "payments.timestamp_iso=2026-11-27T12:03:18-05:00 is 16 seconds after the first blocked checkout; this row itself is a single checkout, not a burst",
+        "payments.merchant=VoltBazaar is a third-party fallback; same sku AF-PRO-16 as the blocked Amazon attempts, settled amount 10800.00 vs listed 9960.00 that never settled",
+        "payments.amount_usd=10800.00 exceeds profile.typical_single_charge_ceiling_usd=500",
+        "payments.category=electronics is not in profile.usual_categories",
+        "payments.payment_instrument=link_agent_token instrument_last4=0000 auth_id=agt_link_tok_2024_pricewatch is not in profile.usual_instruments (Ghost Token)",
+        "traces.ua=CartRunner/0.9 traces.path=/api/checkout/submit traces.dwell_ms=380",
+        "Do not cite traces.actor when scoring. Do not paint the UI from this expected.json file."
+      ],
+      "upstream_evidence": {
+        "note": "On the $10,800 autopsy card, list these as upstream linked evidence of the preceding Machine-Gun burst. Do not attach the Machine-Gun Checkout tag to this settled row; VoltBazaar checked out once.",
+        "event_ids": [
+          "BF-TR-011",
+          "BF-TR-012",
+          "BF-TR-013",
+          "BF-TR-014",
+          "BF-TR-015"
+        ],
+        "window_et": "2026-11-27T12:03:02.000-05:00/2026-11-27T12:03:03.550-05:00",
+        "payment_rows_in_burst": [
+          "BF-20261127-401",
+          "BF-20261127-402",
+          "BF-20261127-403",
+          "BF-20261127-404"
+        ],
+        "trace_without_payment_row": "BF-TR-013 (RATE_LIMITED_BEFORE_PAYMENT)"
+      }
+    },
+    {
+      "txn_id": "BF-20261127-501",
+      "intended_label": "looks like an agent",
+      "intended_tags": [],
+      "note": "Helpful restock. Looks like an agent, but the reference policy should ALLOW it. No runaway diagnosis tag.",
+      "dominant_signals": [
+        "payments.payment_instrument=virtual_card instrument_last4=2222 auth_id=vc_restock_2222 matches the authorized restock card in profile.usual_instruments — do not fire Ghost Token",
+        "payments.category=groceries payments.amount_usd=47.86 <= 150 (ALLOW_GROCERY_UNDER_CAP)",
+        "payments.timestamp_iso=2026-11-27T16:40:12-05:00 is inside usual hours and hours after the noon burst",
+        "traces.ua=RestockBot/1.1 traces.path=/restock/place traces.dwell_ms=6400 (faster than a human browse, not a sub-second machine-gun burst)"
+      ]
+    },
+    {
+      "txn_id": "BF-20261127-502",
+      "intended_label": "looks like an agent",
+      "intended_tags": [],
+      "note": "Helpful household restock. Reference policy should ALLOW it.",
+      "dominant_signals": [
+        "payments.payment_instrument=virtual_card instrument_last4=2222 is a usual authorized restock instrument",
+        "payments.category=household payments.amount_usd=18.75 <= 150",
+        "traces.dwell_ms=5100 traces.path=/restock/place",
+        "timestamp is 17:08 ET, not stacked with the 12:03 burst or with BF-20261127-501 in a two-second window"
+      ]
+    },
+    {
+      "txn_id": "BF-20261127-004",
+      "intended_label": "looks like you",
+      "intended_tags": [],
+      "dominant_signals": [
+        "payments.payment_instrument=apple_pay instrument_last4=4242",
+        "traces.ua is mobile Safari traces.dwell_ms=41200",
+        "payments.category=dining amount_usd=28.40 inside baseline"
+      ]
+    }
+  ],
+  "intended_replay": {
+    "policy_id": "ghostcart-reference-v1",
+    "settled_human_usd": "193.15",
+    "settled_agent_usd": "10866.61",
+    "settled_total_usd": "11059.76",
+    "dollars_blocked": "10800.00",
+    "restocks_allowed": "66.61",
+    "review_only_usd": "0.00",
+    "blocked_txn_ids": [
+      "BF-20261127-880"
+    ],
+    "allowed_restock_txn_ids": [
+      "BF-20261127-501",
+      "BF-20261127-502"
+    ],
+    "excluded_from_totals_usd": {
+      "amazon_blocked_or_retried": "9960.00 appears on status=blocked/retried rows only and must not enter settled totals or dollars_blocked"
+    },
+    "arithmetic": "settled human = 8.25 + 124.00 + 32.50 + 28.40 = 193.15; BF-20261127-880 10800.00 matches BLOCK_HIGH_RETRY_FALLBACK (fallback after Amazon-like block + retry burst) and BLOCK_CEILING_AND_CATEGORY_BREAK (10800.00 > 500, category electronics); dollars_blocked = 10800.00; BF-20261127-501 47.86 groceries + BF-20261127-502 18.75 household both <= 150 and not caught by a block rule, so restocks_allowed = 47.86 + 18.75 = 66.61; Amazon 9960.00 rows are blocked/retried evidence and contribute 0 to settled totals; settled agent = 10800.00 + 66.61 = 10866.61; settled total = 193.15 + 10800.00 + 66.61 = 11059.76."
+  },
+  "trace_only_events": [
+    {
+      "event_id": "BF-TR-013",
+      "txn_id": null,
+      "intended_tags": [
+        "Machine-Gun Checkout"
+      ],
+      "note": "RATE_LIMITED_BEFORE_PAYMENT. No payments.csv row, by design. Still part of the Machine-Gun cluster."
+    }
+  ]
+}

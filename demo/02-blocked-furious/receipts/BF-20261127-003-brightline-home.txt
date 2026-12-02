@@ -1,0 +1,11 @@
+BrightLine Home
+Receipt BL-271102  (synthetic demo — not a real sale)
+
+Date: Friday, November 27, 2026  11:02 AM ET
+Merchant: BrightLine Home
+Item: Storage bin 3-pack
+Amount: $32.50 USD
+Card ending 1111
+
+Thank you.
+This is a synthetic demo receipt. Not a real order.

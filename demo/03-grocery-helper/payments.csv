@@ -1,0 +1,7 @@
+txn_id,timestamp_iso,merchant,merchant_id,amount_usd,currency,status,payment_instrument,instrument_last4,auth_id,category,sku,item_title,source
+GH-20261127-001,2026-11-27T09:10:14-05:00,Maple Oven Bakery,maple-oven,18.00,USD,settled,apple_pay,4242,ap_tok_4242,dining,MO-LOAF-CRAN,Cranberry loaf,csv
+GH-20261127-101,2026-11-27T11:30:44-05:00,GreenCart Market,greencart-market,148.20,USD,settled,virtual_card,2222,vc_restock_2222,groceries,GC-WEEKLY-1130,Weekly grocery restock,csv
+GH-20261128-002,2026-11-28T09:05:22-05:00,Harbor Bean Coffee,harbor-bean,5.75,USD,settled,apple_pay,4242,ap_tok_4242,coffee,HB-DRIP-SM,Small drip coffee,csv
+GH-20261128-102,2026-11-28T10:22:18-05:00,GreenCart Market,greencart-market,67.40,USD,settled,virtual_card,2222,vc_restock_2222,groceries,GC-PRODUCE-1022,Produce top-up,csv
+GH-20261128-103,2026-11-28T16:40:05-05:00,BrightLine Home,brightline-home,22.15,USD,settled,virtual_card,2222,vc_restock_2222,household,BL-SOAP-PAPER,Soap and paper goods,csv
+GH-20261129-003,2026-11-29T11:15:40-05:00,Willow Farm Stand,willow-farm,36.00,USD,settled,physical_card,1111,pan_1111,groceries,WF-MUMS-BREAD,Chrysanthemums and farm bread,csv
