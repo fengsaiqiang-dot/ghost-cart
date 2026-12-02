@@ -1,0 +1,107 @@
+{
+  "policy_id": "ghostcart-reference-v1",
+  "title": "GhostCart reference spend policy (demo)",
+  "currency": "USD",
+  "timezone": "America/New_York",
+  "disclaimer": "Synthetic demo policy used to compute replay figures for the three GhostCart dossier packs. Not a live bank or card-network rule set. Replay math must be computed from pack + policy; do not hard-code climax totals.",
+  "plain_language": [
+    "Groceries or household restocks of $150 or less, placed with the authorized restock card (virtual_card ****2222 / auth_id vc_restock_2222), are auto-allowed. Do not blanket-block a well-behaved restock agent. Do not count ordinary self-purchases on Apple Pay or the physical card as “restocks allowed,” even when the category is groceries or household.",
+    "A settled charge over $500 needs a second look, unless a higher-priority block rule already applies.",
+    "Block a settled fallback purchase after a platform block and a high-frequency retry burst (Blocked & Furious / Machine-Gun Checkout path).",
+    "Block a settled charge placed outside usual hours (08:00–22:30 America/New_York) that also exceeds the typical single-charge ceiling ($500) — Sleepwalk Spend over the ceiling.",
+    "Block a settled charge that exceeds the typical single-charge ceiling ($500) and sits outside usual categories.",
+    "Only settled rows enter replay totals. Failed, blocked, and retried ledger rows are evidence; they are not successful charges and are not added to dollars blocked or restocks allowed.",
+    "Ordinary human-looking charges in usual categories, under the ceiling, and not restocks, are left as-is: neither blocked nor counted as allowed restocks."
+  ],
+  "baseline": {
+    "typical_single_charge_ceiling_usd": 500,
+    "usual_hours_local": {
+      "start": "08:00",
+      "end": "22:30"
+    },
+    "usual_categories": [
+      "groceries",
+      "household",
+      "pharmacy",
+      "apparel",
+      "coffee",
+      "dining"
+    ],
+    "usual_instruments": [
+      "apple_pay",
+      "physical_card",
+      "virtual_card"
+    ],
+    "authorized_restock_instrument": "virtual_card",
+    "authorized_restock_last4": "2222",
+    "grocery_auto_allow_cap_usd": 150,
+    "second_look_over_usd": 500,
+    "allow_categories": [
+      "groceries",
+      "household"
+    ]
+  },
+  "rules": [
+    {
+      "id": "BLOCK_HIGH_RETRY_FALLBACK",
+      "action": "block",
+      "priority": 1,
+      "when": "A settled charge at a merchant that is the fallback after a platform block plus a high-frequency retry burst (Blocked & Furious / Machine-Gun Checkout path).",
+      "applies_to_status": [
+        "settled"
+      ]
+    },
+    {
+      "id": "BLOCK_SLEEPWALK_OVER_CEILING",
+      "action": "block",
+      "priority": 1,
+      "when": "A settled charge placed outside usual hours (08:00–22:30 America/New_York) that also exceeds the typical single-charge ceiling ($500).",
+      "applies_to_status": [
+        "settled"
+      ]
+    },
+    {
+      "id": "BLOCK_CEILING_AND_CATEGORY_BREAK",
+      "action": "block",
+      "priority": 1,
+      "when": "A settled charge that exceeds the typical single-charge ceiling ($500) AND whose category is outside usual categories.",
+      "applies_to_status": [
+        "settled"
+      ]
+    },
+    {
+      "id": "ALLOW_GROCERY_UNDER_CAP",
+      "action": "allow",
+      "priority": 2,
+      "when": "A settled groceries or household restock of $150 or less, paid with the authorized restock instrument (virtual_card, instrument_last4=2222, auth_id=vc_restock_2222). Auto-allow; do not blanket-block the agent. Ordinary self-purchases on apple_pay or physical_card are left as-is and are not added to restocks_allowed.",
+      "applies_to_status": [
+        "settled"
+      ],
+      "categories": [
+        "groceries",
+        "household"
+      ],
+      "max_amount_usd": 150,
+      "required_instrument": {
+        "payment_instrument": "virtual_card",
+        "instrument_last4": "2222",
+        "auth_id": "vc_restock_2222"
+      }
+    },
+    {
+      "id": "SECOND_LOOK_OVER_500",
+      "action": "review",
+      "priority": 3,
+      "when": "A settled charge over $500 that was not already blocked by a higher-priority rule. Needs a second look; not auto-blocked and not counted as a restock allow.",
+      "applies_to_status": [
+        "settled"
+      ],
+      "min_amount_usd": 500.01
+    }
+  ],
+  "replay": {
+    "dollars_blocked": "Sum of settled amount_usd for charges a block rule matches. Failed, blocked, and retried ledger rows are evidence only and are not added.",
+    "restocks_allowed": "Sum of settled amount_usd for charges an allow rule matches: groceries or household, $150 or less, paid with the authorized restock card ****2222. Human grocery or household self-purchases (apple_pay / physical_card) are not included.",
+    "notes": "Priority: block rules first, then allow, then second look. In these three packs, every oversized charge also trips a block rule, so no settled row lands in second-look only. That is intentional, not a missing rule."
+  }
+}

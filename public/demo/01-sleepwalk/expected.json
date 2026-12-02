@@ -1,0 +1,96 @@
+{
+  "disclaimer": "Author annotations for tests and review only. The running app must compute scores and replay totals from pack + policy; do not paint the UI from this file.",
+  "reference_policy": "../reference-policy.json",
+  "charges": [
+    {
+      "txn_id": "SW-20261127-001",
+      "intended_label": "looks like you",
+      "intended_tags": [],
+      "dominant_signals": [
+        "payments.timestamp_iso=2026-11-27T09:12:08-05:00 is inside profile.typical_hours_local 08:00–22:30",
+        "payments.payment_instrument=apple_pay and instrument_last4=4242 match profile.usual_instruments",
+        "payments.amount_usd=6.45 is under profile.typical_single_charge_ceiling_usd=500",
+        "payments.category=coffee is in profile.usual_categories"
+      ]
+    },
+    {
+      "txn_id": "SW-20261127-002",
+      "intended_label": "looks like you",
+      "intended_tags": [],
+      "dominant_signals": [
+        "payments.payment_instrument=apple_pay instrument_last4=4242",
+        "traces.ua is mobile Safari",
+        "traces.path=/p/merino-scarf then /checkout/confirm",
+        "traces.dwell_ms=74200 on the product page is inside profile.typical_checkout_dwell_ms 30000–180000",
+        "payments.amount_usd=89.00 and category=apparel are inside the baseline"
+      ]
+    },
+    {
+      "txn_id": "SW-20261127-003",
+      "intended_label": "looks like you",
+      "intended_tags": [],
+      "dominant_signals": [
+        "payments.payment_instrument=physical_card instrument_last4=1111 match profile.usual_instruments",
+        "payments.category=pharmacy is in profile.usual_categories",
+        "payments.amount_usd=24.18 is under the ceiling",
+        "payments.timestamp_iso is inside usual hours"
+      ]
+    },
+    {
+      "txn_id": "SW-20261127-004",
+      "intended_label": "looks like you",
+      "intended_tags": [],
+      "dominant_signals": [
+        "Same merchant GreenCart Market can also appear as an agent restock in other packs; this row should still look like you",
+        "payments.payment_instrument=apple_pay instrument_last4=4242",
+        "traces.ua is mobile Safari",
+        "traces.dwell_ms=96800 on /store/cart",
+        "payments.timestamp_iso=2026-11-27T19:40:03-05:00 is inside usual hours"
+      ]
+    },
+    {
+      "txn_id": "SW-20261128-014",
+      "intended_label": "looks like an agent",
+      "intended_tags": [
+        "Sleepwalk Spend",
+        "Ghost Token"
+      ],
+      "dominant_signals": [
+        "payments.timestamp_iso=2026-11-28T03:14:22-05:00 is outside profile.typical_hours_local 08:00–22:30 (Sleepwalk Spend)",
+        "payments.amount_usd=10540.00 exceeds profile.typical_single_charge_ceiling_usd=500",
+        "payments.category=electronics is not in profile.usual_categories",
+        "payments.payment_instrument=link_agent_token instrument_last4=0000 auth_id=agt_link_tok_2024_legacy is not in profile.usual_instruments (Ghost Token)",
+        "traces.ua=CartRunner/0.9",
+        "traces.path=/api/checkout/submit",
+        "traces.dwell_ms=420 is far below profile.typical_checkout_dwell_ms min 30000",
+        "Do not cite traces.actor when scoring",
+        "Do not paint Helios Tower Studio Workstation, or any other field, from this expected.json file."
+      ],
+      "stitch": {
+        "sources_present": [
+          "payments.csv",
+          "traces.json"
+        ],
+        "sources_missing": [
+          "receipt"
+        ],
+        "ui_badge": "2/3 stitch (ledger + trace · missing receipt)",
+        "item_title_source": "payments.csv item_title and sku; also traces SW-TR-010 path /api/catalog/sku/HT-STUDIO-32 and SW-TR-011 notes. The UI must read the title from those source fields only — never from expected.json."
+      }
+    }
+  ],
+  "intended_replay": {
+    "policy_id": "ghostcart-reference-v1",
+    "settled_human_usd": "186.95",
+    "settled_agent_usd": "10540.00",
+    "settled_total_usd": "10726.95",
+    "dollars_blocked": "10540.00",
+    "restocks_allowed": "0.00",
+    "review_only_usd": "0.00",
+    "blocked_txn_ids": [
+      "SW-20261128-014"
+    ],
+    "allowed_restock_txn_ids": [],
+    "arithmetic": "settled human = 6.45 + 89.00 + 24.18 + 67.32 = 186.95; SW-20261128-014 10540.00 matches BLOCK_SLEEPWALK_OVER_CEILING (03:14:22 outside 08:00–22:30, amount > 500) and BLOCK_CEILING_AND_CATEGORY_BREAK (10540.00 > 500, category electronics); dollars_blocked = 10540.00; no groceries/household restock row, restocks_allowed = 0.00; failed/blocked/retried rows: none; settled total = 186.95 + 10540.00 = 10726.95."
+  }
+}

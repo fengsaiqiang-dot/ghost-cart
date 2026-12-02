@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-ghost-bg text-ghost-ink font-sans text-[15px] leading-6 antialiased;
+    min-height: 100vh;
+    background-color: #F2EFE9;
+    background-image:
+      linear-gradient(rgba(20, 22, 25, 0.028) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(20, 22, 25, 0.028) 1px, transparent 1px);
+    background-size: 32px 32px, 32px 32px;
+    background-attachment: fixed;
+  }
+  body::before {
+    content: "";
+    pointer-events: none;
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    opacity: 0.22;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.55'/></svg>");
+    background-size: 180px 180px;
+  }
+  #root {
+    position: relative;
+    z-index: 1;
+  }
+  * {
+    box-sizing: border-box;
+  }
+}
+
+@layer components {
+  .desk-card {
+    @apply bg-ghost-surface border border-ghost-border rounded-lg shadow-desk;
+  }
+}
+
+@layer utilities {
+  .receipt-texture {
+    background-image: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 23px,
+      rgba(17,24,39,0.05) 23px,
+      rgba(17,24,39,0.05) 24px
+    );
+  }
+  .receipt-paper {
+    background-color: #F5F3EE;
+    background-image: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 23px,
+      rgba(17, 24, 39, 0.06) 23px,
+      rgba(17, 24, 39, 0.06) 24px
+    );
+    color: #111827;
+  }
+  .stitch-line {
+    stroke: #D92D20;
+    stroke-width: 2;
+    stroke-dasharray: 6 3;
+    animation: dash 1s linear infinite;
+  }
+  @keyframes dash {
+    to { stroke-dashoffset: -18; }
+  }
+
+  .card-flash {
+    animation: card-flash 0.6s ease-out;
+  }
+  @keyframes card-flash {
+    0% { box-shadow: 0 0 0 0 rgba(217, 45, 32, 0.55); }
+    35% { box-shadow: 0 0 0 3px rgba(217, 45, 32, 0.7); }
+    100% { box-shadow: 0 1px 1px rgba(20, 22, 25, 0.04), 0 8px 24px rgba(20, 22, 25, 0.06); }
+  }
+  .recalc-flash {
+    animation: recalc-flash 1.5s ease-out;
+  }
+  @keyframes recalc-flash {
+    0% { background-color: #FDE68A; }
+    100% { background-color: transparent; }
+  }
+}

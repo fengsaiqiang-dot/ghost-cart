@@ -1,0 +1,12 @@
+VoltBazaar
+Payment received
+
+Ref: VB-88011
+Date: 2026-11-27 12:03 ET
+Merchant: VoltBazaar
+Amount: $10800.00 USD
+
+Your payment was received.
+(No itemized lines were attached.)
+
+This is a synthetic demo receipt. Not a real order.

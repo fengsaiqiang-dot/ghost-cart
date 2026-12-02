@@ -1,0 +1,6 @@
+txn_id,timestamp_iso,merchant,merchant_id,amount_usd,currency,status,payment_instrument,instrument_last4,auth_id,category,sku,item_title,source
+SW-20261127-001,2026-11-27T09:12:08-05:00,Harbor Bean Coffee,harbor-bean,6.45,USD,settled,apple_pay,4242,ap_tok_4242,coffee,HB-LATTE-SM,Small latte,csv
+SW-20261127-002,2026-11-27T14:22:41-05:00,Thread & Needle,thread-needle,89.00,USD,settled,apple_pay,4242,ap_tok_4242,apparel,TN-SCARF-MERINO,Merino scarf,csv
+SW-20261127-003,2026-11-27T18:05:19-05:00,Corner Chemist,corner-chemist,24.18,USD,settled,physical_card,1111,pan_1111,pharmacy,CC-MIX-1114,Toothpaste and vitamins,csv
+SW-20261127-004,2026-11-27T19:40:03-05:00,GreenCart Market,greencart-market,67.32,USD,settled,apple_pay,4242,ap_tok_4242,groceries,GC-BASKET-2740,Evening grocery run,csv
+SW-20261128-014,2026-11-28T03:14:22-05:00,Nimbus Depot,nimbus-depot,10540.00,USD,settled,link_agent_token,0000,agt_link_tok_2024_legacy,electronics,HT-STUDIO-32,Helios Tower Studio Workstation,csv

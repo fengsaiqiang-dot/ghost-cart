@@ -1,0 +1,14 @@
+Corner Chemist
+Pickup receipt  (synthetic demo — not a real sale)
+
+Date: Friday, November 27, 2026  6:05 PM ET
+Merchant: Corner Chemist
+Amount: $24.18 USD
+Card ending 1111
+
+Items:
+- Toothpaste
+- Daily vitamins
+
+Thank you.
+This is a synthetic demo receipt. Not a real order.
