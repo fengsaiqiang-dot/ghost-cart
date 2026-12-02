@@ -74,7 +74,7 @@ async function loadReceipts(dossierId: string): Promise<ReceiptStub[]> {
   const stubs: ReceiptStub[] = []
   for (const filename of files) {
     try {
-      const res = await fetch(`/demo/${dossierId}/receipts/${filename}`)
+      const res = await fetch(`${import.meta.env.BASE_URL}demo/${dossierId}/receipts/${filename}`)
       if (!res.ok) continue
       const raw = await res.text()
       const txn_id = txnIdFromFilename(filename)
@@ -104,7 +104,7 @@ async function loadReceipts(dossierId: string): Promise<ReceiptStub[]> {
 }
 
 export async function loadDossier(id: string): Promise<DossierPack> {
-  const base = `/demo/${id}`
+  const base = `${import.meta.env.BASE_URL}demo/${id}`
 
   const [manifestRes, paymentsRes, tracesRes, profileRes] = await Promise.all([
     fetch(`${base}/manifest.json`),
@@ -130,7 +130,7 @@ export async function loadDossier(id: string): Promise<DossierPack> {
 }
 
 export async function loadReferencePolicy() {
-  const res = await fetch('/demo/reference-policy.json')
+  const res = await fetch(`${import.meta.env.BASE_URL}demo/reference-policy.json`)
   if (!res.ok) throw new Error('Failed to load reference-policy.json')
   return res.json()
 }
