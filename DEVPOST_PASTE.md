@@ -1,6 +1,6 @@
 # Devpost paste pack (English)
 
-Use this when filling https://kiroween.devpost.com/ — do not final-submit until the public GitHub URL, live demo URL, and public YouTube video (≤3 minutes) are all in the form.
+Use this when filling https://kiroween.devpost.com/ — the public GitHub URL and live demo URL are filled in below. Do not final-submit until the public YouTube video (≤3 minutes) is also in the form.
 
 Category: **Frankenstein**
 
@@ -32,7 +32,9 @@ Kiro, React, TypeScript, Vite, Tailwind CSS, Vitest
 
 ## Try it out / Demo video / Gallery
 
-Leave empty until the live demo URL and the public YouTube video exist. Then paste them here and in the official fields.
+- GitHub repository: https://github.com/fengsaiqiang-dot/ghost-cart
+- Live demo: https://fengsaiqiang-dot.github.io/ghost-cart/
+- Demo video (YouTube): _pending — paste the public YouTube URL here and in the official Devpost field after the upload finishes. Do not invent a URL. Do not final-submit until this field is filled._
 
 ---
 
@@ -99,9 +101,9 @@ Paste the body of `HOW_KIRO_WAS_USED.md` into the official “How Kiro was used�
 
 ## Submission checklist (do not final-submit until every box is filled)
 
-- [ ] Public GitHub repository (not GitLab / Bitbucket / Cursor Origin), including all source, `.kiro/` at the root, MIT license visible, and run instructions
-- [ ] Accessible working demo URL
-- [ ] Public YouTube demo, 3 minutes or less, English or with English context
+- [x] Public GitHub repository (not GitLab / Bitbucket / Cursor Origin), including all source, `.kiro/` at the root, MIT license visible, and run instructions — https://github.com/fengsaiqiang-dot/ghost-cart
+- [x] Accessible working demo URL — https://fengsaiqiang-dot.github.io/ghost-cart/
+- [ ] Public YouTube demo, 3 minutes or less, English or with English context — still pending; paste the public YouTube URL here after upload
 - [ ] “How Kiro was used” pasted in English
 - [ ] Feature description / About pasted in English
 - [ ] Open-source license named in the Devpost About / project fields

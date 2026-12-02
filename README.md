@@ -4,14 +4,17 @@ A local-first forensic bench that stitches a bank statement, a checkout log, and
 
 **Kiroween 2026 · Frankenstein category** · MIT License
 
+**Repository:** https://github.com/fengsaiqiang-dot/ghost-cart  
+**Live demo:** https://fengsaiqiang-dot.github.io/ghost-cart/
+
 ## Quick start
 
 ```bash
 npm install
 npm test         # 26 tests (replay + scoring invariants)
-npm run dev      # http://localhost:5173
+npm run dev      # http://localhost:5173/ghost-cart/
 npm run build    # production build → dist/
-npm run preview  # serve dist/ locally
+npm run preview  # serve dist/ locally at /ghost-cart/
 ```
 
 Use a browser with translation off. All demo data is synthetic. No login, no backend, and no financial data leaves your machine.
