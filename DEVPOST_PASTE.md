@@ -1,6 +1,6 @@
 # Devpost paste pack (English)
 
-Use this when filling https://kiroween.devpost.com/ — the public GitHub URL and live demo URL are filled in below. Do not final-submit until the public YouTube video (≤3 minutes) is also in the form.
+Use this when filling https://kiroween.devpost.com/ — the public GitHub, live demo, and YouTube URLs are filled in below. Paste them into the form, along with How Kiro was used, the About sections, and the license. Do not final-submit until every official field is filled.
 
 Category: **Frankenstein**
 
@@ -34,7 +34,7 @@ Kiro, React, TypeScript, Vite, Tailwind CSS, Vitest
 
 - GitHub repository: https://github.com/fengsaiqiang-dot/ghost-cart
 - Live demo: https://fengsaiqiang-dot.github.io/ghost-cart/
-- Demo video (YouTube): _pending — paste the public YouTube URL here and in the official Devpost field after the upload finishes. Do not invent a URL. Do not final-submit until this field is filled._
+- Demo video (YouTube, 1:46): https://youtu.be/ExFfCcDxMMM
 
 ---
 
@@ -103,7 +103,7 @@ Paste the body of `HOW_KIRO_WAS_USED.md` into the official “How Kiro was used�
 
 - [x] Public GitHub repository (not GitLab / Bitbucket / Cursor Origin), including all source, `.kiro/` at the root, MIT license visible, and run instructions — https://github.com/fengsaiqiang-dot/ghost-cart
 - [x] Accessible working demo URL — https://fengsaiqiang-dot.github.io/ghost-cart/
-- [ ] Public YouTube demo, 3 minutes or less, English or with English context — still pending; paste the public YouTube URL here after upload
+- [x] Public YouTube demo, 1:46 (under 3 minutes), English or with English context — https://youtu.be/ExFfCcDxMMM
 - [ ] “How Kiro was used” pasted in English
 - [ ] Feature description / About pasted in English
 - [ ] Open-source license named in the Devpost About / project fields

@@ -6,6 +6,7 @@ A local-first forensic bench that stitches a bank statement, a checkout log, and
 
 **Repository:** https://github.com/fengsaiqiang-dot/ghost-cart  
 **Live demo:** https://fengsaiqiang-dot.github.io/ghost-cart/
+**Demo video:** https://youtu.be/ExFfCcDxMMM (1:46)
 
 ## Quick start
 
